@@ -1,0 +1,140 @@
+diff --git a/src/main/java/sample/Utils.java b/src/main/java/sample/Utils.java
+index 5b08a61..e84bd5b 100644
+--- a/src/main/java/sample/Utils.java
++++ b/src/main/java/sample/Utils.java
+@@ -1,6 +1,6 @@
+ package sample;
+ 
+-import java.lang.reflect.Method;
++import java.text.Normalizer;
+ import java.math.BigInteger;
+ 
+ /**
+@@ -13,54 +13,34 @@ public class Utils {
+ 
+ 
+     public static String concatWords(String... words) {
+-      StringBuilder buf = new StringBuilder();
++      StringBuilder result = new StringBuilder();
+       for (String word : words) {
+-          buf.append(word);
++          result.append(word);
+       }
+-      return buf.toString();
++      return result.toString();
+     }
+ 
+     public static String computeFactorial(int number)
+                                   throws IllegalArgumentException {
+-      if (number < 1) {
+-          throw new IllegalArgumentException("zero or negative parameter (" + number + ')');
+-      }
++      requirePositive(number);
+ 
+-        BigInteger factorial = new BigInteger("1");
++        BigInteger factorial = BigInteger.ONE;
+         for (int i = 2; i <= number; i++) {
+-           factorial = factorial.multiply(new BigInteger(String.valueOf(i)));
++           factorial = factorial.multiply(BigInteger.valueOf(i));
+         }
+         return factorial.toString();
+     }
+ 
+     public static String normalizeWord(String word) {
+-      try {
+-          int i;
+-          Class<?> normalizerClass = Class.forName("java.text.Normalizer");
+-          Class<?> normalizerFormClass = null;
+-          Class<?>[] nestedClasses = normalizerClass.getDeclaredClasses();
+-          for (i = 0; i < nestedClasses.length; i++) {
+-             Class<?> nestedClass = nestedClasses[i];
+-             if (nestedClass.getName().equals("java.text.Normalizer$Form")) {
+-                 normalizerFormClass = nestedClass;
+-             }
+-          }
+-          assert normalizerFormClass.isEnum();
+-          Method methodNormalize = normalizerClass.getDeclaredMethod(
+-                                             "normalize",
+-                                             CharSequence.class,
+-                                             normalizerFormClass);
+-          Object nfcNormalization = null;
+-          Object[] constants = normalizerFormClass.getEnumConstants();
+-          for (i = 0; i < constants.length; i++) {
+-             Object constant = constants[i];
+-             if (constant.toString().equals("NFC")) {
+-                 nfcNormalization = constant;
+-             }
+-          }
+-          return (String) methodNormalize.invoke(null, word, nfcNormalization);
+-      } catch (Exception ex) {
+-          return null;
+-      }
++        if (word == null) {
++            return null;
++        }
++        return Normalizer.normalize(word, Normalizer.Form.NFC);
++    }
++
++    private static void requirePositive(int number) {
++        if (number < 1) {
++            throw new IllegalArgumentException("zero or negative parameter (" + number + ')');
++        }
+     }
+ }
+diff --git a/src/main/java/sample/Vectors.java b/src/main/java/sample/Vectors.java
+index 7fa5c5d..c285599 100644
+--- a/src/main/java/sample/Vectors.java
++++ b/src/main/java/sample/Vectors.java
+@@ -1,5 +1,7 @@
+ package sample;
+ 
++import java.util.Arrays;
++
+ /**
+  * Sample utility class for vector algebra.
+  *
+@@ -13,30 +15,16 @@ public final class Vectors {
+      * Checks whether the given vectors are equal.
+      */
+     public static boolean equal(int[] a, int[] b) {
+-       if ((a == null) || (b == null)) {
+-           throw new IllegalArgumentException("null argument");
+-       }
+-
+-        if (a.length != b.length) {
+-            return false;
+-        }
+-
+-        for (int i = 0; i < a.length; i++) {
+-           if (a[i] != b[i]) {
+-               return false;
+-           }
+-        }
++       requireNonNullVectors(a, b);
+ 
+-        return true;
++        return Arrays.equals(a, b);
+     }
+ 
+     /**
+      * Scalar multiplication of given vectors.
+      */
+     public static int scalarMultiplication(int[] a, int[] b) {
+-       if ((a == null) || (b == null)) {
+-           throw new IllegalArgumentException("null argument");
+-       }
++       requireNonNullVectors(a, b);
+ 
+         if (a.length != b.length) {
+             throw new IllegalArgumentException(
+@@ -51,4 +39,10 @@ public final class Vectors {
+         return sum;
+     }
+ 
++
++    private static void requireNonNullVectors(int[] a, int[] b) {
++        if (a == null || b == null) {
++            throw new IllegalArgumentException("null argument");
++        }
++    }
+ }

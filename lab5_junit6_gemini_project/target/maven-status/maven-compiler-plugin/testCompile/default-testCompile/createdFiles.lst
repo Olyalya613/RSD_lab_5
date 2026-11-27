@@ -1,0 +1,5 @@
+sample\UtilsTest.class
+sample\AllTestsSuite.class
+sample\VectorsTest$ScalarTests.class
+sample\VectorsTest$EqualTests.class
+sample\VectorsTest.class

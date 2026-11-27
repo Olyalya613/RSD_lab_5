@@ -1,0 +1,79 @@
+Java 21.0.13.1, source/target 17, JUnit 6.1.3
+java -ea -jar /tmp/lab5-tools/junit.jar execute --disable-ansi-colors --class-path /tmp/lab5-tools/classes --details=tree --scan-class-path --exclude-engine junit-platform-suite
+exit=0
+
+Thanks for using JUnit! Support its development at https://junit.org/sponsoring
+
+╷
+├─ JUnit Jupiter ✔
+│  ├─ Vectors: характеристичні тести початкової поведінки ✔
+│  │  ├─ signedScalarProductPreservesInputs() ✔
+│  │  ├─ multiplicationItselfWrapsOnIntOverflow() ✔
+│  │  ├─ equalityRejectsSecondNullAndBothNull() ✔
+│  │  ├─ additionalEqualityCases(int[], int[], boolean) ✔
+│  │  │  ├─ additional equality case 1 ✔
+│  │  │  ├─ additional equality case 2 ✔
+│  │  │  ├─ additional equality case 3 ✔
+│  │  │  └─ additional equality case 4 ✔
+│  │  ├─ scalarProductRejectsNullBeforeCheckingLength() ✔
+│  │  ├─ reverseLengthMismatchPreservesMessage() ✔
+│  │  ├─ ScalarTests ✔
+│  │  │  ├─ dotProductOfEmptyVectorsIsZero() ✔
+│  │  │  ├─ multiplicationByZeroProducesZero(int) ✔
+│  │  │  │  ├─ [1] -2 ✔
+│  │  │  │  ├─ [2] -1 ✔
+│  │  │  │  ├─ [3] 0 ✔
+│  │  │  │  ├─ [4] 1 ✔
+│  │  │  │  └─ [5] 2 ✔
+│  │  │  ├─ overflowHasJavaIntWrappingSemantics() ✔
+│  │  │  ├─ differentLengthsCauseIllegalArgument() ✔
+│  │  │  └─ dotProductOfOrdinaryVectors() ✔
+│  │  └─ EqualTests ✔
+│  │     ├─ differentLengthsAreNotEqual() ✔
+│  │     ├─ sameValuesAreEqual() ✔
+│  │     ├─ emptyVectorsAreEqual() ✔
+│  │     ├─ firstNullCausesIllegalArgument() ✔
+│  │     └─ differentElementIsNotEqual() ✔
+│  └─ Utils: характеристичні тести початкової поведінки ✔
+│     ├─ nfcNormalizationJoinsCombiningAcuteAccent() ✔
+│     ├─ factorialOfValidNumber(int, String) ✔
+│     │  ├─ "1"! = "1" ✔
+│     │  ├─ "2"! = "2" ✔
+│     │  ├─ "3"! = "6" ✔
+│     │  ├─ "5"! = "120" ✔
+│     │  └─ "10"! = "3628800" ✔
+│     ├─ concatWordsWithoutArgumentsIsEmpty() ✔
+│     ├─ alreadyNormalizedWordIsUnchanged() ✔
+│     ├─ normalizeNullReturnsNull() ✔
+│     ├─ normalizationComposesUkrainianYiAndIsIdempotent() ✔
+│     ├─ nullVarargsArrayThrowsNullPointerException() ✔
+│     ├─ invalidFactorialKeepsExactExceptionMessage(int) ✔
+│     │  ├─ [1] -2147483648 ✔
+│     │  ├─ [2] -1 ✔
+│     │  └─ [3] 0 ✔
+│     ├─ concatWordsPreservesOrderAndWhitespace() ✔
+│     ├─ factorialHundredHasKnownLengthAndTrailingZeros() ✔
+│     ├─ factorialTwentyHasExactBigIntegerResult() ✔
+│     ├─ factorialOfNonPositiveNumberThrows(int) ✔
+│     │  ├─ [1] -5 ✔
+│     │  ├─ [2] -1 ✔
+│     │  └─ [3] 0 ✔
+│     ├─ normalizationPreservesEmptyAsciiAndEmoji() ✔
+│     ├─ concatWordsNullElementBecomesLiteralNull() ✔
+│     └─ concatSingleWordAndMixedNullsPreserveInput() ✔
+└─ JUnit Vintage ✔
+
+Test run finished after 157 ms
+[        11 containers found      ]
+[         0 containers skipped    ]
+[        11 containers started    ]
+[         0 containers aborted    ]
+[        11 containers successful ]
+[         0 containers failed     ]
+[        46 tests found           ]
+[         0 tests skipped         ]
+[        46 tests started         ]
+[         0 tests aborted         ]
+[        46 tests successful      ]
+[         0 tests failed          ]
+
